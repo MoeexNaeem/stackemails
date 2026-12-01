@@ -4,7 +4,9 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { paddlePortalAction, requestPlanChangeAction, startPaddleUpgradeAction } from "@/app/(app)/billing-actions";
 import { BankTransferForm, type ManualPayInfo } from "@/components/settings/BankTransferForm";
-import { usePaddle, type PaddleConfig } from "@/components/settings/usePaddle";
+import type { PaddleConfig } from "@/components/settings/usePaddle";
+import { checkoutPath } from "@/lib/safe-next";
+import { MARKETING_ENABLED } from "@/lib/features";
 
 type P = { id: string; slug: string; name: string; price: number; monthly: number; daily: number; contacts: number; features: string[] };
 export type PaddleSubInfo = { active: boolean; cancelAt?: string | null; renewsAt?: string | null };
@@ -28,18 +30,15 @@ export function PlanPicker({
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const [paying, setPaying] = useState<P | null>(null);
   const [pending, start] = useTransition();
-  const { ready, openCheckout } = usePaddle(paddle, (e) => {
-    if (e.name === "checkout.completed") {
-      setNote({ ok: true, text: "Payment received, thank you! Your plan switches on within a minute; this page will refresh." });
-      // Paddle tells our server by webhook; give it a moment, then reload.
-      setTimeout(() => router.refresh(), 4000);
-      setTimeout(() => router.refresh(), 12000);
-    }
-  });
   const onPaddle = Boolean(paddleSub?.active);
 
   function upgradeWithCard(p: P) {
     setNote(null);
+    // New subscription: our branded checkout page. Existing one: switch its plan in place (prorated).
+    if (!onPaddle) {
+      router.push(checkoutPath(p.slug));
+      return;
+    }
     start(async () => {
       const r = await startPaddleUpgradeAction(p.id);
       if (!r.ok) return setNote({ ok: false, text: r.error });
@@ -48,8 +47,7 @@ export function PlanPicker({
         setTimeout(() => router.refresh(), 4000);
         return;
       }
-      if (!ready) return setNote({ ok: false, text: "The payment form is still loading. Try again in a moment." });
-      openCheckout(r);
+      router.push(checkoutPath(p.slug));
     });
   }
 
@@ -115,7 +113,7 @@ export function PlanPicker({
               <ul className="mt-4 flex-1 space-y-1.5 text-sm text-fg-muted">
                 <li>{p.monthly.toLocaleString()} emails / month</li>
                 <li>{p.daily.toLocaleString()} emails / day</li>
-                <li>{p.contacts.toLocaleString()} contacts</li>
+                {MARKETING_ENABLED && <li>{p.contacts.toLocaleString()} contacts</li>}
                 {/* The monthly limit is already listed above; skip the feature line that repeats it. */}
                 {p.features.filter((f) => !/emails\s*\/\s*month/i.test(f)).map((f) => <li key={f}>{f}</li>)}
               </ul>

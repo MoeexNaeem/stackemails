@@ -119,5 +119,7 @@ export async function GET(req: Request) {
 
   await User.updateOne({ _id: user._id }, { $set: { lastLoginAt: new Date(), lastLoginIp: ip } });
   await createSession(String(user._id), req.headers.get("user-agent") ?? undefined);
-  return to(isNew ? "/onboarding" : saved.next ?? (user.platformRole === "admin" ? "/admin" : "/overview"));
+  // New accounts see onboarding, unless they came from a "Choose Pro/Scale" button: then checkout.
+  if (isNew) return to(saved.next?.startsWith("/checkout") ? saved.next : "/onboarding");
+  return to(saved.next ?? (user.platformRole === "admin" ? "/admin" : "/overview"));
 }

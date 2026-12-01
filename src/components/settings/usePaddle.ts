@@ -4,11 +4,22 @@ import { useEffect, useRef, useState } from "react";
 
 export type PaddleConfig = { token: string; sandbox: boolean };
 
-type PaddleEvent = { name?: string; data?: unknown };
+/** The parts of Paddle's checkout event payload we read (amounts are decimal strings/numbers in major units). */
+export type PaddleCheckoutData = {
+  currency_code?: string;
+  totals?: { subtotal?: number; discount?: number; tax?: number; total?: number };
+  recurring_totals?: { total?: number } | null;
+  items?: { price_id?: string; billing_cycle?: { interval?: string; frequency?: number } | null }[];
+};
+export type PaddleEvent = { name?: string; data?: PaddleCheckoutData };
 type PaddleJs = {
   Environment: { set: (env: string) => void };
   Initialize: (opts: { token: string; eventCallback?: (e: PaddleEvent) => void }) => void;
-  Checkout: { open: (opts: Record<string, unknown>) => void };
+  Checkout: {
+    open: (opts: Record<string, unknown>) => void;
+    updateItems?: (items: { priceId: string; quantity: number }[]) => void;
+    close?: () => void;
+  };
 };
 declare global {
   interface Window {
@@ -78,5 +89,32 @@ export function usePaddle(config: PaddleConfig | null, onEvent?: (e: PaddleEvent
     });
   }
 
-  return { ready, openCheckout };
+  /** Embed the payment form in our own page (inside elements with class `frameClass`). */
+  function openInline(opts: { priceId: string; email: string; workspaceId: string; frameClass: string; theme: "light" | "dark" }) {
+    window.Paddle?.Checkout.open({
+      items: [{ priceId: opts.priceId, quantity: 1 }],
+      customer: { email: opts.email },
+      customData: { workspaceId: opts.workspaceId },
+      settings: {
+        displayMode: "inline",
+        frameTarget: opts.frameClass,
+        frameInitialHeight: 450,
+        frameStyle: "width: 100%; min-width: 286px; background-color: transparent; border: none;",
+        variant: "one-page",
+        theme: opts.theme,
+        allowLogout: false,
+        showAddDiscounts: true,
+      },
+    });
+  }
+
+  /** Swap the plan in an open inline checkout without reloading it. */
+  function switchItem(priceId: string): boolean {
+    const update = window.Paddle?.Checkout.updateItems;
+    if (!update) return false;
+    update([{ priceId, quantity: 1 }]);
+    return true;
+  }
+
+  return { ready, openCheckout, openInline, switchItem };
 }

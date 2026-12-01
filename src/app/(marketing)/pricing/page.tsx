@@ -4,6 +4,7 @@ import Link from "next/link";
 import { connectToDatabase } from "@/lib/db/connect";
 import { Plan } from "@/lib/db/models";
 import { PLAN_LIMITS, fmtLimit, type PlanKey } from "@/lib/plans";
+import { checkoutPath } from "@/lib/safe-next";
 import { CtaBand, Faq, faqLd } from "@/components/marketing/Sections";
 import { absUrl, jsonLd, site } from "@/lib/site";
 import { Icon } from "@/components/ui/Icon";
@@ -129,7 +130,7 @@ export default async function PricingPage() {
                   <li className="flex items-start gap-2"><Icon name="check" size={17} className="mt-[3px]" style={{ color: "var(--m-accent)" }} />{fmtLimit(PLAN_LIMITS[(p.slug as PlanKey)]?.domains ?? 1)} domain{(PLAN_LIMITS[(p.slug as PlanKey)]?.domains ?? 1) === 1 ? "" : "s"}</li>
                   {p.features.filter((f) => !/emails \/ month|domain/i.test(f) && !/dedicated ip/i.test(f)).map((f) => <li key={f} className="flex items-start gap-2"><Icon name="check" size={17} className="mt-[3px]" style={{ color: "var(--m-accent)" }} />{f}</li>)}
                 </ul>
-                <Link href={p.price === 0 ? "/signup" : `/signup?plan=${p.slug}`} className={`m-btn mt-8 w-full ${popular ? "m-btn-ink" : "m-btn-light"}`}>
+                <Link href={p.price === 0 ? "/signup" : checkoutPath(p.slug)} prefetch={false} className={`m-btn mt-8 w-full ${popular ? "m-btn-ink" : "m-btn-light"}`}>
                   {p.price === 0 ? "Start for free" : `Choose ${p.name}`}
                 </Link>
               </div>

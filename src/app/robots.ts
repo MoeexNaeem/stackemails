@@ -5,6 +5,8 @@ import { absUrl, site } from "@/lib/site";
 const PRIVATE = [
   "/api/",
   "/admin",
+  "/checkout",
+  "/pay",
   "/overview",
   "/emails",
   "/templates",

@@ -76,6 +76,12 @@ export async function startPaddleUpgradeAction(planId: string): Promise<PaddleSt
   return { ok: true, mode: "checkout", priceId, email: workspace.billingEmail || user.email, workspaceId: String(workspace._id) };
 }
 
+/** The active team's current plan, polled by the checkout page while Paddle's webhook lands. */
+export async function currentPlanAction(): Promise<{ plan: string }> {
+  const { workspace } = await requireDashboardContext();
+  return { plan: workspace.plan ?? "free" };
+}
+
 /** Link to Paddle's customer portal: cancel, change card, download invoices. */
 export async function paddlePortalAction(): Promise<{ ok: boolean; url?: string; error?: string }> {
   const { workspace, user } = await requireDashboardContext();

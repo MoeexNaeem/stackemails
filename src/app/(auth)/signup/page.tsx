@@ -5,6 +5,7 @@ import { AuthForm } from "@/components/AuthForm";
 import { turnstileSiteKey } from "@/lib/auth/turnstile";
 import { getCurrentUser } from "@/lib/auth/session";
 import { googleEnabled } from "@/lib/auth/google";
+import { safeNext } from "@/lib/safe-next";
 
 export const metadata: Metadata = {
   title: "Create your free account",
@@ -12,8 +13,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/signup" },
 };
 
-export default async function SignupPage() {
-  if (await getCurrentUser()) redirect("/overview");
+export default async function SignupPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+  // Already signed in: go where the link was headed (e.g. checkout), not always the dashboard.
+  if (await getCurrentUser()) redirect(safeNext((await searchParams).next) ?? "/overview");
   return (
     <Suspense>
       <AuthForm mode="signup" google={googleEnabled()} turnstileSiteKey={turnstileSiteKey()} />

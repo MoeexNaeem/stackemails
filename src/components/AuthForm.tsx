@@ -7,6 +7,7 @@ import { Spinner } from "@/components/ui/Icon";
 import { startNavigationProgress } from "@/components/ui/RouteProgress";
 import { toast } from "@/lib/toast";
 import { Turnstile } from "@/components/Turnstile";
+import { safeNext } from "@/lib/safe-next";
 
 async function post(url: string, payload: unknown) {
   const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
@@ -14,10 +15,6 @@ async function post(url: string, payload: unknown) {
   return { ok: res.ok, data };
 }
 
-/** Only allow same-site relative redirects (no open redirect via ?next=). */
-function safeNext(next: string | null): string | null {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : null;
-}
 
 const GOOGLE_ERRORS: Record<string, string> = {
   google_cancelled: "Google sign-in was cancelled.",
@@ -131,7 +128,13 @@ export function AuthForm({ mode, google = false, turnstileSiteKey = null }: { mo
   return (
     <div className="card p-8">
       <h1 className="text-xl font-medium">{mode === "signup" ? "Create your account" : "Welcome back"}</h1>
-      <p className="mt-1 text-sm text-fg-muted">{mode === "signup" ? "Start sending email in minutes. Free forever up to 3,000 emails a month." : "Sign in to your Stack Emails dashboard."}</p>
+      <p className="mt-1 text-sm text-fg-muted">
+        {next?.startsWith("/checkout")
+          ? mode === "signup"
+            ? "Create your account first, then we'll take you straight to checkout."
+            : "Sign in to continue to checkout."
+          : mode === "signup" ? "Start sending email in minutes. Free forever up to 3,000 emails a month." : "Sign in to your Stack Emails dashboard."}
+      </p>
 
       {google && (
         <>
