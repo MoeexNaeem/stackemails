@@ -58,8 +58,9 @@ export function CheckoutView({
       const r = await startPaddleUpgradeAction(plan.id);
       if (!r.ok) { setError(r.error); setPhase("error"); return; }
       if (r.mode !== "checkout") { window.location.href = "/settings/billing"; return; }
-      const theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-      openInline({ priceId: r.priceId, email: r.email, workspaceId: r.workspaceId, frameClass: FRAME, theme });
+      // Always Paddle's light mode: our brand colours are set there (Paddle > Checkout settings > Styling),
+      // and the payment card below stays white on both dashboard themes.
+      openInline({ priceId: r.priceId, email: r.email, workspaceId: r.workspaceId, frameClass: FRAME, theme: "light" });
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, canPay]);
@@ -190,18 +191,21 @@ export function CheckoutView({
           </section>
 
           {/* Payment */}
-          <section className="card relative p-5 sm:p-7" style={{ minHeight: 520 }}>
+          <section
+            className="relative rounded-2xl border p-5 sm:p-7"
+            style={{ minHeight: 520, background: "#ffffff", color: "#17171a", borderColor: "#e7e7ec", boxShadow: "0 18px 40px -24px rgba(0,0,0,.35)" }}
+          >
             <p className="text-base font-medium">Payment details</p>
-            <p className="mt-1 text-sm text-fg-subtle">Processed securely by Paddle, our reseller and merchant of record.</p>
+            <p className="mt-1 text-sm" style={{ color: "#71717a" }}>Processed securely by Paddle, our reseller and merchant of record.</p>
             {!canPay ? (
-              <p className="mt-8 text-sm text-fg-muted">Only team owners and admins can change the plan. Ask an owner of <b>{teamName}</b> to upgrade, or switch teams from the dashboard.</p>
+              <p className="mt-8 text-sm" style={{ color: "#55555f" }}>Only team owners and admins can change the plan. Ask an owner of <b>{teamName}</b> to upgrade, or switch teams from the dashboard.</p>
             ) : (
               <>
                 {phase === "error" && (
                   <p className="mt-6 rounded-lg p-3 text-sm" style={{ background: "color-mix(in srgb, var(--danger) 12%, transparent)", color: "var(--danger)" }}>{error}</p>
                 )}
                 {phase === "loading" && (
-                  <div className="absolute inset-x-0 top-28 flex flex-col items-center gap-3 text-sm text-fg-subtle">
+                  <div className="absolute inset-x-0 top-28 flex flex-col items-center gap-3 text-sm" style={{ color: "#71717a" }}>
                     <Spinner /> Loading secure payment form…
                   </div>
                 )}
