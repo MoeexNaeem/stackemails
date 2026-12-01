@@ -116,7 +116,8 @@ export function PlanPicker({
                 <li>{p.monthly.toLocaleString()} emails / month</li>
                 <li>{p.daily.toLocaleString()} emails / day</li>
                 <li>{p.contacts.toLocaleString()} contacts</li>
-                {p.features.map((f) => <li key={f}>{f}</li>)}
+                {/* The monthly limit is already listed above; skip the feature line that repeats it. */}
+                {p.features.filter((f) => !/emails\s*\/\s*month/i.test(f)).map((f) => <li key={f}>{f}</li>)}
               </ul>
               {action}
               {paddle && manualPay && p.price > 0 && !onPaddle && (
