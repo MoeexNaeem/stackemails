@@ -6,6 +6,7 @@ import { confirmSubscription, verifySnsMessage } from "@/lib/aws/sns";
 import { refreshBroadcastStats } from "@/lib/broadcast";
 import { bumpStat } from "@/lib/stats";
 import { enforceSenderReputation } from "@/lib/abuse";
+import { recordSystemEmailEvent } from "@/lib/email/system";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -58,7 +59,11 @@ export async function POST(req: Request) {
 
   await connectToDatabase();
   const log = await EmailLog.findOne({ awsMessageId });
-  if (!log) return apiJson({ ok: true, unmatched: true });
+  if (!log) {
+    // Not a tenant email: it may be one of our own system emails (confirmations, resets).
+    const matched = await recordSystemEmailEvent(awsMessageId, kind, event.bounce?.bounceType);
+    return apiJson({ ok: true, ...(matched ? { system: true } : { unmatched: true }) });
+  }
   const ws = String(log.workspaceId);
   const base = { email_id: log.messageId, to: log.to, from: log.from, subject: log.subject };
 

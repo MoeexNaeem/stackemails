@@ -282,9 +282,12 @@ export async function setBillingEmailAction(_p: SettingsState, fd: FormData): Pr
 export async function resendVerificationAction(): Promise<SettingsState> {
   const { user } = await ctx();
   if (isEmailVerified(user)) return ok("Your email is already confirmed.");
-  const rl = await getRateLimiter().check(`verify-resend:${user._id}`, 3, 3600_000);
-  if (!rl.allowed) return fail("We've sent a few links already. Check your spam folder, or try again in an hour.");
+  const limiter = getRateLimiter();
+  const [hour, day] = await Promise.all([limiter.check(`verify-resend:${user._id}`, 2, 3600_000), limiter.check(`verify-resend:d:${user._id}`, 4, 24 * 3600_000)]);
+  if (!hour.allowed || !day.allowed) return fail("We've sent a few links already. Check your spam folder, or try again later.");
   const { sendVerificationEmail } = await import("@/lib/auth/emailVerify");
   const res = await sendVerificationEmail(user);
-  return res.ok ? ok(`Confirmation link sent to ${user.email}.`) : fail("We couldn't send the email right now. Try again shortly.");
+  if (res.ok) return ok(`Confirmation link sent to ${user.email}.`);
+  if (res.error === "suppressed") return fail(`Mail to ${user.email} bounced, so we can't send to it. Contact support@stackemails.com to change your email address.`);
+  return fail("We couldn't send the email right now. Try again shortly.");
 }

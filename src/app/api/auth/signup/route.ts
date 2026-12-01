@@ -5,6 +5,7 @@ import { createAccount } from "@/lib/accounts";
 import { createSession } from "@/lib/auth/session";
 import { sendVerificationEmail } from "@/lib/auth/emailVerify";
 import { isDisposableEmail, watchSignupSurge } from "@/lib/abuse";
+import { domainAcceptsMail } from "@/lib/email/mx";
 import { getRateLimiter } from "@/lib/ratelimit";
 import { verifyTurnstile } from "@/lib/auth/turnstile";
 import { clientIp } from "@/lib/client-ip";
@@ -32,6 +33,9 @@ export async function POST(req: Request) {
   }
   if (isDisposableEmail(parsed.data.email)) {
     return apiError(422, "email_not_allowed", "Please sign up with a permanent work or personal email address.");
+  }
+  if (!(await domainAcceptsMail(parsed.data.email))) {
+    return apiError(422, "email_undeliverable", "That email address can't receive mail. Check it for typos and try again.");
   }
   const limiter = getRateLimiter();
   const [hour, day] = await Promise.all([limiter.check(`signup:ip:h:${ip}`, 3, 3600_000), limiter.check(`signup:ip:d:${ip}`, 5, 24 * 3600_000)]);
