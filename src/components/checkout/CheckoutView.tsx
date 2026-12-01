@@ -41,7 +41,8 @@ export function CheckoutView({
 
   const { ready, openInline, switchItem } = usePaddle(canPay ? paddle : null, (e) => {
     if (e.name === "checkout.loaded") setPhase((p) => (p === "loading" ? "ready" : p));
-    if ((e.name === "checkout.loaded" || e.name === "checkout.updated") && e.data) setTotals(e.data);
+    // loaded / updated / items.updated / customer.updated / discount.applied all carry fresh totals.
+    if (e.name?.startsWith("checkout.") && e.data?.totals) setTotals(e.data);
     if (e.name === "checkout.completed") setPhase("processing");
     if (e.name === "checkout.error") {
       setError("The payment form couldn't load. Refresh the page or contact support@stackemails.com.");
