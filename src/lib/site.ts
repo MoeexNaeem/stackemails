@@ -35,7 +35,6 @@ export const site = {
   supportEmail: "support@stackemails.com",
   social: {
     x: "https://x.com/stackemails",
-    github: "https://github.com/stackemails",
     linkedin: "https://www.linkedin.com/company/stackemails",
   },
 } as const;

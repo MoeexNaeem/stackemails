@@ -39,7 +39,7 @@ export default function AboutPage() {
         <div className="m-container grid gap-10 py-20 lg:grid-cols-[1fr_1.4fr]">
           <h2 className="m-h2 text-[32px] sm:text-[40px]">What we run on</h2>
           <div className="m-body space-y-4" style={{ color: "var(--m-text)" }}>
-            <p>Stack Emails delivers through <strong>Amazon SES</strong>, one of the most reliable sending networks in the world. On top of it we've built the parts teams usually have to assemble themselves: per-email timelines, signed webhooks, suppression lists, contacts and broadcasts, inbound inboxes and an MCP server for AI agents.</p>
+            <p>Stack Emails delivers through <strong>Amazon SES</strong>, one of the most reliable sending networks in the world. On top of it we've built the parts teams usually have to assemble themselves: per-email timelines, signed webhooks, suppression lists, inbound inboxes and an MCP server for AI agents.</p>
             <p>Want to talk? <Link href="/contact" className="m-link">Get in touch</Link>. A real person reads every message.</p>
           </div>
         </div>

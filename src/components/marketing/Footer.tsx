@@ -87,7 +87,6 @@ export function Footer() {
             {analyticsEnabled() && <CookieSettingsLink className="hover:text-[var(--m-head)]" />}
             <Link href="/status" className="flex items-center gap-2 hover:text-[var(--m-head)]"><span className="h-2 w-2 rounded-full" style={{ background: "var(--m-accent)" }} />System status</Link>
             <a href={site.social.x} rel="noopener me" target="_blank" aria-label="Stack Emails on X" className="hover:text-[var(--m-head)]">X</a>
-            <a href={site.social.github} rel="noopener me" target="_blank" aria-label="Stack Emails on GitHub" className="hover:text-[var(--m-head)]">GitHub</a>
             <a href={site.social.linkedin} rel="noopener me" target="_blank" aria-label="Stack Emails on LinkedIn" className="hover:text-[var(--m-head)]">LinkedIn</a>
           </div>
         </div>

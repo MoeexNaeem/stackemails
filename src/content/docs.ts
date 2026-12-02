@@ -92,7 +92,7 @@ The base URL is \`${BASE}\`. All requests must use HTTPS and JSON bodies (\`Cont
 
 | Permission | Can do |
 | --- | --- |
-| \`full_access\` | Every endpoint: emails, domains, contacts, broadcasts and more |
+| \`full_access\` | Every endpoint: emails, domains, webhooks, inboxes and more |
 | \`sending_access\` | Only send endpoints: \`POST /emails\`, \`POST /emails/batch\`, \`POST /events\` |
 
 Sending-access keys can also be **restricted to one domain**. A key restricted to \`mail.acme.com\` is rejected if it tries to send from any other domain, ideal for production services, SMTP integrations and AI agents.

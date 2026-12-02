@@ -63,7 +63,7 @@ export default async function PricingPage() {
     ...(MARKETING_ENABLED ? [{ label: "Contacts", get: (p: P) => p.contacts.toLocaleString() }] : []),
     { label: "Domains", get: (p) => fmtLimit(PLAN_LIMITS[(p.slug as PlanKey)]?.domains ?? 1) },
     { label: "Team members", get: (p) => fmtLimit(PLAN_LIMITS[(p.slug as PlanKey)]?.members ?? 3) },
-    { label: "Segments", get: (p) => fmtLimit(PLAN_LIMITS[(p.slug as PlanKey)]?.segments ?? 3) },
+    ...(MARKETING_ENABLED ? [{ label: "Segments", get: (p: P) => fmtLimit(PLAN_LIMITS[(p.slug as PlanKey)]?.segments ?? 3) }] : []),
     { label: "Inboxes", get: (p) => fmtLimit(PLAN_LIMITS[(p.slug as PlanKey)]?.inboxes ?? 3) },
     { label: "Webhook endpoints", get: (p) => fmtLimit(PLAN_LIMITS[(p.slug as PlanKey)]?.webhooks ?? 5) },
     { label: "Log retention", get: (p) => `${PLAN_LIMITS[(p.slug as PlanKey)]?.retentionDays ?? 30} days` },
