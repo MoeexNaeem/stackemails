@@ -119,7 +119,7 @@ We build one of the products below, so we've tried to be fair: each provider get
 
 | Provider | Free tier | First paid tier |
 | --- | --- | --- |
-| Stack Emails | 3,000 emails/month (100/day) | $25/month for 150,000 emails |
+| Stack Emails | 3,000 emails/month (100/day) | $17/month for 150,000 emails |
 | Resend | 3,000 emails/month (100/day) | $20/month for 50,000 emails |
 | Mailgun | 100 emails/day | $15/month for 10,000 emails |
 | Amazon SES | AWS Free Tier credits for new accounts | $0.10 per 1,000 emails |
@@ -132,7 +132,7 @@ We build one of the products below, so we've tried to be fair: each provider get
 
 ### Stack Emails
 
-Our product: a Resend-style REST API and SMTP relay on Amazon SES, with broadcasts, contacts, [inbound email](/features/inbound-email) into shared team inboxes, request logs that keep the full request and response, signed webhooks and an [MCP server](/features/mcp-server) so AI agents can send email. **Best for** teams that want transactional email, newsletters and inbound mail in one place, with a generous paid tier (150,000 emails for $25).
+Our product: a Resend-style REST API and SMTP relay on Amazon SES, with broadcasts, contacts, [inbound email](/features/inbound-email) into shared team inboxes, request logs that keep the full request and response, signed webhooks and an [MCP server](/features/mcp-server) so AI agents can send email. **Best for** teams that want transactional email, newsletters and inbound mail in one place, with a generous paid tier (150,000 emails for $17).
 
 ### Resend
 

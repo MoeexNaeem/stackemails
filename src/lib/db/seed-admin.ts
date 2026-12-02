@@ -9,8 +9,8 @@ import { createAccount } from "@/lib/accounts";
 
 const PLAN_DEFS = [
   { name: "Free", slug: "free", priceMonthly: 0, dailyQuota: 100, monthlyQuota: 3000, contactsQuota: 1000, order: 0, features: ["3,000 emails / month", "1 domain", "Community support"] },
-  { name: "Pro", slug: "pro", priceMonthly: 25, dailyQuota: 5000, monthlyQuota: 150000, contactsQuota: 50000, order: 1, features: ["150,000 emails / month", "10 domains", "Webhooks", "Email support"] },
-  { name: "Scale", slug: "scale", priceMonthly: 100, dailyQuota: 50000, monthlyQuota: 1500000, contactsQuota: 500000, order: 2, features: ["1.5M emails / month", "Unlimited domains", "Dedicated IP option", "Priority support"] },
+  { name: "Pro", slug: "pro", priceMonthly: 17, dailyQuota: 5000, monthlyQuota: 150000, contactsQuota: 50000, order: 1, features: ["150,000 emails / month", "10 domains", "Webhooks", "Email support"] },
+  { name: "Scale", slug: "scale", priceMonthly: 85, dailyQuota: 50000, monthlyQuota: 1500000, contactsQuota: 500000, order: 2, features: ["1.5M emails / month", "Unlimited domains", "Dedicated IP option", "Priority support"] },
 ];
 
 const COMPANIES = [

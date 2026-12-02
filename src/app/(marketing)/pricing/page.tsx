@@ -14,7 +14,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = pageMeta({
   title: "Pricing: free email API, then pay as you grow",
-  description: "Stack Emails pricing: free for 3,000 emails a month, Pro at $25/month for 150,000 emails, Scale at $100/month for 1.5 million. No setup fees, no contracts.",
+  description: "Stack Emails pricing: free for 3,000 emails a month, Pro at $17/month for 150,000 emails, Scale at $85/month for 1.5 million. No setup fees, no contracts.",
   path: "/pricing",
 });
 

@@ -228,7 +228,7 @@ export const TEMPLATES: EmailTemplate[] = [
     preheader: "We received your payment of {{amount}}.",
     heading: "Payment received",
     paragraphs: ["Thanks, {{first_name}}. We received your payment. Your receipt is below.", "You can download past receipts from Settings > Billing at any time."],
-    table: [["Plan", "Pro (monthly)"], ["Date", "November 5, 2026"], ["Payment method", "Visa ending 4242"], ["Total paid", "$25.00"]],
+    table: [["Plan", "Pro (monthly)"], ["Date", "November 5, 2026"], ["Payment method", "Visa ending 4242"], ["Total paid", "$17.00"]],
     footnote: "Keep this email for your records.",
     variables: ["{{amount}}", "{{plan}}", "{{date}}", "{{card_last4}}"],
     tips: ["Include the date, amount, plan and payment method.", "Link to the billing page for downloads and changes."],

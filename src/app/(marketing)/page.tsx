@@ -233,8 +233,8 @@ export default function HomePage() {
           <div className="mx-auto mt-12 grid max-w-4xl gap-4 text-left md:grid-cols-3">
             {[
               ["Free", "$0", "3,000 emails / month", "100 / day · 1 domain"],
-              ["Pro", "$25", "150,000 emails / month", "5,000 / day · 10 domains"],
-              ["Scale", "$100", "1.5M emails / month", "50,000 / day · unlimited domains"],
+              ["Pro", "$17", "150,000 emails / month", "5,000 / day · 10 domains"],
+              ["Scale", "$85", "1.5M emails / month", "50,000 / day · unlimited domains"],
             ].map(([n, p, a, b], i) => (
               <div key={n} data-reveal className={`m-card m-card-hover ${i === 1 ? "m-glow-border" : ""}`} style={{ "--d": `${i * 100}ms`, ...(i === 1 ? { boxShadow: "rgba(115,102,254,.18) 0 20px 40px -12px" } : {}) } as React.CSSProperties}>
                 <div className="flex items-center justify-between">

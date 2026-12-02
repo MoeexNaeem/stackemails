@@ -88,7 +88,7 @@ const ALL_FAQS: Faq[] = [
   {
     category: "Billing",
     q: "What plans do you offer?",
-    a: "Free includes 3,000 emails/month (100/day). Pro is $25/month for 150,000 emails/month (5,000/day). Scale is $100/month for 1,500,000 emails/month (50,000/day). All plans include the API, SMTP, webhooks, domains and analytics; higher plans add more domains, contacts and support.",
+    a: "Free includes 3,000 emails/month (100/day). Pro is $17/month for 150,000 emails/month (5,000/day). Scale is $85/month for 1,500,000 emails/month (50,000/day). All plans include the API, SMTP, webhooks, domains and analytics; higher plans add more domains, contacts and support.",
     tags: ["pricing", "plans", "free", "pro", "scale", "cost"],
   },
   {
