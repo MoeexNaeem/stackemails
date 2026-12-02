@@ -3,6 +3,12 @@
   "version": "0.2.0",
   "description": "Official TypeScript SDK for the Stack Emails email API.",
   "license": "MIT",
+  "homepage": "https://stackemails.com/docs",
+  "bugs": {
+    "email": "support@stackemails.com",
+    "url": "https://stackemails.com/contact"
+  },
+  "author": "Stack Emails <support@stackemails.com>",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -13,19 +19,40 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "prepublishOnly": "npm run build"
   },
-  "keywords": ["stackemails", "email", "api", "ses", "transactional"],
+  "keywords": [
+    "stackemails",
+    "email",
+    "email-api",
+    "transactional-email",
+    "send-email",
+    "smtp",
+    "ses",
+    "resend-alternative",
+    "sendgrid-alternative",
+    "typescript"
+  ],
   "peerDependencies": {
     "@react-email/render": ">=1.0.0",
     "react": ">=18"
   },
   "peerDependenciesMeta": {
-    "@react-email/render": { "optional": true },
-    "react": { "optional": true }
+    "@react-email/render": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "typescript": "^5"
