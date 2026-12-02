@@ -86,7 +86,7 @@ export default function HomePage() {
               New · Inboxes &amp; an MCP server for AI agents <Icon name="arrow-right" size={13} />
             </Link>
           </div>
-          <h1 className="m-enter m-display m-h1 mx-auto mt-8 max-w-[15ch]" style={{ "--d": "80ms" } as React.CSSProperties}>
+          <h1 className="m-display m-h1 mx-auto mt-8 max-w-[15ch]">
             Email for developers, <span className="m-highlight">done right.</span>
           </h1>
           <p className="m-enter m-lead mx-auto mt-7 max-w-[600px]" style={{ "--d": "160ms" } as React.CSSProperties}>

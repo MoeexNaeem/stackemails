@@ -35,6 +35,8 @@ gtag('consent','default',Object.assign({analytics_storage:'granted'},ads));
 gtag('consent','default',Object.assign({analytics_storage:'denied',region:${regions}},ads));
 try{var c=localStorage.getItem(${key});if(c==='granted'||c==='denied'){gtag('consent','update',{analytics_storage:c});}}catch(e){}
 gtag('js',new Date());gtag('config',${id});
-var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(${id});document.head.appendChild(s);
+function load(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(${id});document.head.appendChild(s);}
+function later(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(load);}
+if(document.readyState==='complete'){later();}else{window.addEventListener('load',later,{once:true});}
 })();`;
 }
