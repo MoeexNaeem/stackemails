@@ -50,9 +50,14 @@ export default function HomePage() {
         url: site.url,
         description: site.description,
         offers: [
-          { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" },
-          { "@type": "Offer", name: "Pro", price: "25", priceCurrency: "USD" },
-          { "@type": "Offer", name: "Scale", price: "100", priceCurrency: "USD" },
+          ...[["Free", "0"], ["Pro", "17"], ["Scale", "85"]].map(([name, price]) => ({
+            "@type": "Offer",
+            name,
+            price,
+            priceCurrency: "USD",
+            url: absUrl("/pricing"),
+            priceSpecification: { "@type": "UnitPriceSpecification", price, priceCurrency: "USD", billingDuration: "P1M", unitText: "MONTH" },
+          })),
         ],
         publisher: { "@id": absUrl("/#organization") },
       },

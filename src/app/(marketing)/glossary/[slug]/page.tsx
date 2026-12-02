@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = termBySlug((await params).slug);
   if (!t) return {};
   const name = t.short ?? t.term;
-  return pageMeta({ title: `What is ${name}? Definition and examples`, description: t.definition.slice(0, 160), path: `/glossary/${t.slug}`, type: "article" });
+  return pageMeta({ title: `What is ${name}? Definition and examples`, description: t.definition.length <= 160 ? t.definition : `${t.definition.slice(0, 157).replace(/\s+\S*$/, "")}…`, path: `/glossary/${t.slug}`, type: "article" });
 }
 
 export default async function TermPage({ params }: Props) {

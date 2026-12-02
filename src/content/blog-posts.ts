@@ -60,7 +60,7 @@ What helps:
 
 A complaint is a recipient pressing *Report spam*. Gmail's published threshold is a spam rate below **0.3%**, and it recommends staying under **0.1%**. Complaints are the single strongest negative signal there is.
 
-The fastest way to reduce complaints is to make unsubscribing easier than reporting spam. That means a visible unsubscribe link *and* the \`List-Unsubscribe\` / \`List-Unsubscribe-Post\` headers that enable one-click unsubscribe in Gmail and Apple Mail. Stack Emails adds both to every broadcast.
+The fastest way to reduce complaints is to make unsubscribing easier than reporting spam. That means a visible unsubscribe link *and* the \`List-Unsubscribe\` / \`List-Unsubscribe-Post\` headers that enable one-click unsubscribe in Gmail and Apple Mail. Whatever tool sends your campaigns, check that it adds both headers to every message.
 
 ## 5. Separate transactional and marketing traffic
 
@@ -205,7 +205,7 @@ List-Unsubscribe-Post: List-Unsubscribe=One-Click
 
 The mail client sends a \`POST\` to the HTTPS URL; your server must unsubscribe the recipient without requiring login or further confirmation. A visible link in the footer is still required as well.
 
-Stack Emails adds both headers to every broadcast automatically, hosts the unsubscribe endpoint, and records the opt-out against the contact (or the specific topic they unsubscribed from).
+Most newsletter tools add both headers automatically. Check that yours does, and that it records each opt-out so the address is never mailed again.
 
 ## Transactional email is exempt (mostly)
 
@@ -219,7 +219,7 @@ Password resets, receipts and security alerts do not need one-click unsubscribe.
 - [x] RFC 8058 one-click unsubscribe on marketing email
 - [x] Spam rate under 0.3% (aim for 0.1%)
 
-Every item on that list is handled by default when you send broadcasts through a verified Stack Emails domain. For the full picture, read the [deliverability guide](/blog/email-deliverability-guide).`,
+On a verified Stack Emails domain, authentication (SPF, DKIM, DMARC alignment) and automatic suppression of bounces and complaints are handled for you; the unsubscribe items apply to whichever tool sends your campaigns. For the full picture, read the [deliverability guide](/blog/email-deliverability-guide).`,
   },
   {
     slug: "transactional-vs-marketing-email",
@@ -259,7 +259,7 @@ The fix is simple: send from different subdomains.
 ## How Stack Emails handles both
 
 - Use the **Emails API** for transactional mail: it is optimised for speed and supports idempotency keys, scheduling and attachments.
-- Use **Broadcasts** for marketing: send to a segment, filter by topic, personalise with merge tags, and get unsubscribe headers and a hosted preference page for free.
+- Send marketing from a dedicated newsletter tool on its own subdomain, with one-click unsubscribe headers and a preference page.
 - Add each subdomain separately under **Domains** so they get their own DKIM keys and reputation.
 - Scope API keys to a single domain so a compromised marketing key cannot send password resets.
 

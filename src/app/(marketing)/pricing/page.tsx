@@ -22,8 +22,8 @@ type P = { slug: string; name: string; price: number; monthly: number; daily: nu
 
 const FALLBACK: P[] = [
   { slug: "free", name: "Free", price: 0, monthly: 3000, daily: 100, contacts: 1000, features: [] },
-  { slug: "pro", name: "Pro", price: 25, monthly: 150000, daily: 5000, contacts: 50000, features: [] },
-  { slug: "scale", name: "Scale", price: 100, monthly: 1500000, daily: 50000, contacts: 500000, features: [] },
+  { slug: "pro", name: "Pro", price: 17, monthly: 150000, daily: 5000, contacts: 50000, features: [] },
+  { slug: "scale", name: "Scale", price: 85, monthly: 1500000, daily: 50000, contacts: 500000, features: [] },
 ];
 
 async function getPlans(): Promise<P[]> {
@@ -48,7 +48,7 @@ const EVERY_PLAN = ["REST API, SDK & SMTP relay", "DKIM, SPF & DMARC setup", "Au
 const FAQS = [
   { q: "What counts as an email?", a: "Each recipient counts as one email. A message sent to three addresses in the To, Cc and Bcc fields counts as three." },
   { q: "What happens if I reach my limit?", a: "Sends beyond your daily or monthly limit are rejected with a clear quota_exceeded error, and nothing is charged. You'll see usage in the dashboard header and can upgrade at any time." },
-  { q: "How do I upgrade?", a: "Go to Settings > Billing in the dashboard and choose a plan. Our team confirms the change by email, usually within a few hours, and your new limits apply immediately." },
+  { q: "How do I upgrade?", a: "Choose Pro or Scale on this page or in Settings > Billing and pay by card or PayPal at checkout. Your new limits apply within a minute, and you can switch plans or cancel any time from Settings > Billing." },
   { q: "Is there a contract or setup fee?", a: "No. Plans are month-to-month and you can cancel or downgrade at any time." },
   { q: "Can I get a refund?", a: "Yes. Request a full refund of any charge within 14 days and we'll refund it, no questions asked. See our refund policy for details." },
   { q: "Do you offer higher volumes?", a: "Yes. If you need more than the Scale plan, contact sales for custom volume pricing." },
@@ -76,13 +76,14 @@ export default async function PricingPage() {
         // SoftwareApplication, not Product: Product makes Google expect a shopping item
         // (image, shipping, returns) and flags it in the Merchant listings report.
         "@type": "SoftwareApplication",
+        "@id": absUrl("/#software"),
         name: site.name,
         description: site.description,
         applicationCategory: "DeveloperApplication",
         operatingSystem: "Web",
         url: absUrl("/pricing"),
         image: absUrl("/opengraph-image"),
-        publisher: { "@type": "Organization", name: site.name, url: site.url },
+        publisher: { "@id": absUrl("/#organization") },
         offers: plans.map((p) => ({
           "@type": "Offer",
           name: p.name,

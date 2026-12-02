@@ -83,8 +83,11 @@ const orgLd = {
       "@id": absUrl("/#organization"),
       name: site.name,
       url: site.url,
-      logo: { "@type": "ImageObject", url: absUrl("/icon.svg"), width: 512, height: 512 },
+      // Google needs a raster logo (>= 112px); /apple-icon is a generated 180x180 PNG.
+      logo: { "@type": "ImageObject", url: absUrl("/apple-icon"), width: 180, height: 180 },
+      description: site.description,
       email: site.supportEmail,
+      contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: site.supportEmail, availableLanguage: ["English"] },
       sameAs: Object.values(site.social),
     },
     {

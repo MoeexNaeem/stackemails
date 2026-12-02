@@ -132,7 +132,7 @@ We build one of the products below, so we've tried to be fair: each provider get
 
 ### Stack Emails
 
-Our product: a Resend-style REST API and SMTP relay on Amazon SES, with broadcasts, contacts, [inbound email](/features/inbound-email) into shared team inboxes, request logs that keep the full request and response, signed webhooks and an [MCP server](/features/mcp-server) so AI agents can send email. **Best for** teams that want transactional email, newsletters and inbound mail in one place, with a generous paid tier (150,000 emails for $17).
+Our product: a Resend-style REST API and SMTP relay on Amazon SES, with [inbound email](/features/inbound-email) into shared team inboxes, request logs that keep the full request and response, signed webhooks and an [MCP server](/features/mcp-server) so AI agents can send email. **Best for** teams that want transactional email and inbound mail in one place, with a generous paid tier (150,000 emails for $17).
 
 ### Resend
 
